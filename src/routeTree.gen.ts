@@ -10,12 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as InstallRouteImport } from './routes/install'
+import { Route as Fair2026RouteImport } from './routes/fair2026'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkPostIdRouteImport } from './routes/work/$postId'
 import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
+import { Route as DeptExhibitionIdRouteImport } from './routes/dept/$exhibitionId'
 
 const InstallRoute = InstallRouteImport.update({
   id: '/install',
   path: '/install',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Fair2026Route = Fair2026RouteImport.update({
+  id: '/fair2026',
+  path: '/fair2026',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -23,40 +31,81 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkPostIdRoute = WorkPostIdRouteImport.update({
+  id: '/work/$postId',
+  path: '/work/$postId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PostsPostIdRoute = PostsPostIdRouteImport.update({
   id: '/posts/$postId',
   path: '/posts/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeptExhibitionIdRoute = DeptExhibitionIdRouteImport.update({
+  id: '/dept/$exhibitionId',
+  path: '/dept/$exhibitionId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/fair2026': typeof Fair2026Route
   '/install': typeof InstallRoute
+  '/dept/$exhibitionId': typeof DeptExhibitionIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
+  '/work/$postId': typeof WorkPostIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/fair2026': typeof Fair2026Route
   '/install': typeof InstallRoute
+  '/dept/$exhibitionId': typeof DeptExhibitionIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
+  '/work/$postId': typeof WorkPostIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/fair2026': typeof Fair2026Route
   '/install': typeof InstallRoute
+  '/dept/$exhibitionId': typeof DeptExhibitionIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
+  '/work/$postId': typeof WorkPostIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/install' | '/posts/$postId'
+  fullPaths:
+    | '/'
+    | '/fair2026'
+    | '/install'
+    | '/dept/$exhibitionId'
+    | '/posts/$postId'
+    | '/work/$postId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/install' | '/posts/$postId'
-  id: '__root__' | '/' | '/install' | '/posts/$postId'
+  to:
+    | '/'
+    | '/fair2026'
+    | '/install'
+    | '/dept/$exhibitionId'
+    | '/posts/$postId'
+    | '/work/$postId'
+  id:
+    | '__root__'
+    | '/'
+    | '/fair2026'
+    | '/install'
+    | '/dept/$exhibitionId'
+    | '/posts/$postId'
+    | '/work/$postId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  Fair2026Route: typeof Fair2026Route
   InstallRoute: typeof InstallRoute
+  DeptExhibitionIdRoute: typeof DeptExhibitionIdRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
+  WorkPostIdRoute: typeof WorkPostIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -68,11 +117,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InstallRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fair2026': {
+      id: '/fair2026'
+      path: '/fair2026'
+      fullPath: '/fair2026'
+      preLoaderRoute: typeof Fair2026RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/$postId': {
+      id: '/work/$postId'
+      path: '/work/$postId'
+      fullPath: '/work/$postId'
+      preLoaderRoute: typeof WorkPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/posts/$postId': {
@@ -82,13 +145,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostsPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dept/$exhibitionId': {
+      id: '/dept/$exhibitionId'
+      path: '/dept/$exhibitionId'
+      fullPath: '/dept/$exhibitionId'
+      preLoaderRoute: typeof DeptExhibitionIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  Fair2026Route: Fair2026Route,
   InstallRoute: InstallRoute,
+  DeptExhibitionIdRoute: DeptExhibitionIdRoute,
   PostsPostIdRoute: PostsPostIdRoute,
+  WorkPostIdRoute: WorkPostIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
