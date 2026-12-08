@@ -1,24 +1,46 @@
+import type { SharePreview } from "@/data/sharePreview";
 import * as styles from "./ShareLanding.css";
 
-const SITE_URL = "https://showbility.art";
-const SHARE_TITLE = "쇼빌리티 – 작품 공유 플랫폼";
-const SHARE_DESCRIPTION = "졸업작품과 포트폴리오를 한곳에서";
+const DEFAULT_PREVIEW = {
+	title: "쇼빌리티 – 작품 공유 플랫폼",
+	description: "졸업작품과 포트폴리오를 한곳에서",
+};
 
-/** 모든 공유 링크가 같은 미리보기 카드를 사용해요. */
-export const shareHead = () => ({
-	meta: [
-		{ title: SHARE_TITLE },
-		{ name: "description", content: SHARE_DESCRIPTION },
-		{ property: "og:type", content: "website" },
-		{ property: "og:site_name", content: "쇼빌리티" },
-		{ property: "og:title", content: SHARE_TITLE },
-		{ property: "og:description", content: SHARE_DESCRIPTION },
-		{ property: "og:image", content: `${SITE_URL}/og-share.png` },
-		{ property: "og:image:width", content: "1200" },
-		{ property: "og:image:height", content: "630" },
-		{ name: "twitter:card", content: "summary_large_image" },
-	],
-});
+const IMAGE_SIZE = { width: 1200, height: 630 };
+
+/** 메신저에서 잘 보이도록 Netlify Image CDN으로 크기와 형식(JPG)을 맞춰요. */
+function getImageUrl(image: string | null | undefined) {
+	if (image == null) return `${import.meta.env.VITE_SITE_URL}/og-share.png`;
+
+	const params = new URLSearchParams({
+		url: image,
+		w: String(IMAGE_SIZE.width),
+		h: String(IMAGE_SIZE.height),
+		fit: "cover",
+		fm: "jpg",
+	});
+	return `${import.meta.env.VITE_SITE_URL}/.netlify/images?${params}`;
+}
+
+/** 공유 링크의 미리보기 카드 */
+export function shareHead(preview?: SharePreview | null) {
+	const { title, description } = preview ?? DEFAULT_PREVIEW;
+
+	return {
+		meta: [
+			{ title },
+			{ name: "description", content: description },
+			{ property: "og:type", content: "website" },
+			{ property: "og:site_name", content: "쇼빌리티" },
+			{ property: "og:title", content: title },
+			{ property: "og:description", content: description },
+			{ property: "og:image", content: getImageUrl(preview?.image) },
+			{ property: "og:image:width", content: String(IMAGE_SIZE.width) },
+			{ property: "og:image:height", content: String(IMAGE_SIZE.height) },
+			{ name: "twitter:card", content: "summary_large_image" },
+		],
+	};
+}
 
 /**
  * 앱에서 바로 열리지 않았을 때 보이는 안내 페이지

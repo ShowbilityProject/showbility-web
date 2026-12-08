@@ -7,14 +7,27 @@ import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 
 import netlify from '@netlify/vite-plugin-tanstack-start'
 
-// Netlify PR 미리보기에서는 알파 앱을, 그 외에는 운영 앱을 엽니다.
-const appScheme =
-  process.env.CONTEXT === 'deploy-preview' ? 'showbility-alpha' : 'showbility'
+// dev 브랜치(dev--showbility.netlify.app)와 PR 미리보기는 알파 앱과 개발 서버를,
+// 그 외에는 운영 환경을 사용합니다.
+const isAlpha = ['branch-deploy', 'deploy-preview'].includes(
+  process.env.CONTEXT ?? '',
+)
+const env = {
+  VITE_APP_SCHEME: isAlpha ? 'showbility-alpha' : 'showbility',
+  VITE_API_URL: isAlpha
+    ? 'https://showbility-server-02ugv.kinsta.app'
+    : 'https://api.showbility.art',
+  VITE_SITE_URL:
+    (isAlpha && process.env.DEPLOY_PRIME_URL) || 'https://showbility.art',
+}
 
 const config = defineConfig({
-  define: {
-    'import.meta.env.VITE_APP_SCHEME': JSON.stringify(appScheme),
-  },
+  define: Object.fromEntries(
+    Object.entries(env).map(([key, value]) => [
+      `import.meta.env.${key}`,
+      JSON.stringify(value),
+    ]),
+  ),
   plugins: [
     devtools(),
     netlify(),
