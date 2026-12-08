@@ -42,7 +42,10 @@ export function ShareLanding({ path }: { path: string }) {
 					공유받은 작품은 쇼빌리티 앱에서 볼 수 있어요
 				</p>
 				<div className={styles.actions}>
-					<a className={styles.primaryButton} href={`showbility://${path}`}>
+					<a
+						className={styles.primaryButton}
+						href={`${import.meta.env.VITE_APP_SCHEME}://${path}`}
+					>
 						앱에서 열기
 					</a>
 					<a className={styles.secondaryButton} href="/install">
