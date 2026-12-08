@@ -5,3 +5,15 @@
   command = "npm run dev"
   targetPort = 3000
   port = 8888
+
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"
+
+# 공유 미리보기 이미지로 변환할 수 있는 저장소
+[images]
+  remote_images = [
+    "https://showbility-storage-prod-elm8z\\.sevalla\\.storage/uploads/.*",
+    "https://showbility-storage-dev-x71jd\\.sevalla\\.storage/uploads/.*",
+  ]

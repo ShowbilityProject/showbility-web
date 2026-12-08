@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["73CKXJMPWP.com.showbility.app.Showbility"],
+        "components": [
+          { "/": "/fair2026" },
+          { "/": "/dept/*" },
+          { "/": "/work/*" }
+        ]
+      }
+    ]
+  }
+}
