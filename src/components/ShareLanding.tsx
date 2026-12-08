@@ -4,13 +4,15 @@ import * as styles from "./ShareLanding.css";
 const DEFAULT_PREVIEW = {
 	title: "쇼빌리티 – 작품 공유 플랫폼",
 	description: "졸업작품과 포트폴리오를 한곳에서",
+	image: "/og-share.png",
 };
 
 const IMAGE_SIZE = { width: 1200, height: 630 };
 
 /** 메신저에서 잘 보이도록 Netlify Image CDN으로 크기와 형식(JPG)을 맞춰요. */
-function getImageUrl(image: string | null | undefined) {
-	if (image == null) return `${import.meta.env.VITE_SITE_URL}/og-share.png`;
+function getImageUrl(image: string) {
+	// public 폴더의 이미지는 이미 크기가 맞아서 그대로 사용해요.
+	if (image.startsWith("/")) return `${import.meta.env.VITE_SITE_URL}${image}`;
 
 	const params = new URLSearchParams({
 		url: image,
@@ -25,6 +27,7 @@ function getImageUrl(image: string | null | undefined) {
 /** 공유 링크의 미리보기 카드 */
 export function shareHead(preview?: SharePreview | null) {
 	const { title, description } = preview ?? DEFAULT_PREVIEW;
+	const image = preview?.image ?? DEFAULT_PREVIEW.image;
 
 	return {
 		meta: [
@@ -34,7 +37,7 @@ export function shareHead(preview?: SharePreview | null) {
 			{ property: "og:site_name", content: "쇼빌리티" },
 			{ property: "og:title", content: title },
 			{ property: "og:description", content: description },
-			{ property: "og:image", content: getImageUrl(preview?.image) },
+			{ property: "og:image", content: getImageUrl(image) },
 			{ property: "og:image:width", content: String(IMAGE_SIZE.width) },
 			{ property: "og:image:height", content: String(IMAGE_SIZE.height) },
 			{ name: "twitter:card", content: "summary_large_image" },
