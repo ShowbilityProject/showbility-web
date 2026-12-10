@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as Fair2026RouteImport } from './routes/fair2026'
 import { Route as IndexRouteImport } from './routes/index'
@@ -16,6 +17,11 @@ import { Route as WorkPublicIdRouteImport } from './routes/work/$publicId'
 import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
 import { Route as DeptExhibitionIdRouteImport } from './routes/dept/$exhibitionId'
 
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InstallRoute = InstallRouteImport.update({
   id: '/install',
   path: '/install',
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/fair2026': typeof Fair2026Route
   '/install': typeof InstallRoute
+  '/support': typeof SupportRoute
   '/dept/$exhibitionId': typeof DeptExhibitionIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/work/$publicId': typeof WorkPublicIdRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/fair2026': typeof Fair2026Route
   '/install': typeof InstallRoute
+  '/support': typeof SupportRoute
   '/dept/$exhibitionId': typeof DeptExhibitionIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/work/$publicId': typeof WorkPublicIdRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/fair2026': typeof Fair2026Route
   '/install': typeof InstallRoute
+  '/support': typeof SupportRoute
   '/dept/$exhibitionId': typeof DeptExhibitionIdRoute
   '/posts/$postId': typeof PostsPostIdRoute
   '/work/$publicId': typeof WorkPublicIdRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/fair2026'
     | '/install'
+    | '/support'
     | '/dept/$exhibitionId'
     | '/posts/$postId'
     | '/work/$publicId'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/fair2026'
     | '/install'
+    | '/support'
     | '/dept/$exhibitionId'
     | '/posts/$postId'
     | '/work/$publicId'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/fair2026'
     | '/install'
+    | '/support'
     | '/dept/$exhibitionId'
     | '/posts/$postId'
     | '/work/$publicId'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   Fair2026Route: typeof Fair2026Route
   InstallRoute: typeof InstallRoute
+  SupportRoute: typeof SupportRoute
   DeptExhibitionIdRoute: typeof DeptExhibitionIdRoute
   PostsPostIdRoute: typeof PostsPostIdRoute
   WorkPublicIdRoute: typeof WorkPublicIdRoute
@@ -110,6 +123,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/install': {
       id: '/install'
       path: '/install'
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   Fair2026Route: Fair2026Route,
   InstallRoute: InstallRoute,
+  SupportRoute: SupportRoute,
   DeptExhibitionIdRoute: DeptExhibitionIdRoute,
   PostsPostIdRoute: PostsPostIdRoute,
   WorkPublicIdRoute: WorkPublicIdRoute,
