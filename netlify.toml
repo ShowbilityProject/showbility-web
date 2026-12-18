@@ -17,3 +17,16 @@
     "https://showbility-storage-prod-elm8z\\.sevalla\\.storage/uploads/.*",
     "https://showbility-storage-dev-x71jd\\.sevalla\\.storage/uploads/.*",
   ]
+
+# 2026 졸업작품전 안내 페이지 (public/2026-graduation 의 정적 HTML)
+[[redirects]]
+  from = "/2026-graduation/info"
+  to = "/2026-graduation/info/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/2026-graduation/department"
+  to = "/2026-graduation/department/index.html"
+  status = 200
+  force = true
