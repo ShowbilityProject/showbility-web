@@ -30,7 +30,9 @@ const config = defineConfig({
   ),
   plugins: [
     devtools(),
-    netlify(),
+    // 엣지 함수를 쓰지 않아서 로컬 흉내 기능을 끕니다. 켜 두면 최신 Deno에서
+    // `--allow-scripts` 옵션 오류로 개발 서버가 꺼져요.
+    netlify({ dev: { edgeFunctions: { enabled: false } } }),
     // this is the plugin that enables path aliases
     viteTsConfigPaths({
       projects: ['./tsconfig.json'],
